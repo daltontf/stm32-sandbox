@@ -1,0 +1,32 @@
+[package]
+name = "stm32_ssd1306_clock"
+version = "0.1.0"
+authors = ["tim"]
+edition = "2018"
+
+[profile.release]
+# optimize for size ('z' would optimize even more)
+opt-level = 's'
+# link with link time optimization (lto).
+lto = true
+# enable debugging in release mode.
+debug = true
+
+[dependencies]
+# provides startup code for the ARM CPU
+cortex-m-rt = "0.6.12"
+# provides access to low level ARM CPU registers (used for delay)
+cortex-m = "0.6.2"
+# provies a panic-handler (halting cpu)
+# (required when not using stdlib)
+panic-halt = "0.2.0"
+
+ssd1306 = "0.3.1"
+embedded-graphics = "0.6.1"
+embedded-hal = "0.2.3"
+infrared = "0.6.0"
+cortex-m-rtfm = "0.5.1"
+
+[dependencies.stm32f1xx-hal]
+version = "0.3.0"
+features = ["stm32f100", "rt"]

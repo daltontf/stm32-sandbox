@@ -1,0 +1,21 @@
+[package]
+name = "stm32_st7735"
+version = "0.1.0"
+authors = ["tim"]
+edition = "2018"
+
+[profile.release]
+# optimize for size ('z' would optimize even more)
+opt-level = 's'
+# link with link time optimization (lto).
+lto = true
+# enable debugging in release mode.
+debug = true
+
+[dependencies]
+stm32f1xx-hal = { version = "0.7.0", features = ["stm32f103"] } 
+panic-semihosting = "0.5"
+st7735-lcd = "0.7"
+embedded-graphics = "0.6.2"
+cortex-m = "0.6"
+cortex-m-rt = "0.6"
